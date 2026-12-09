@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA para corretor: do básico ao avançado | PDF gratuito</title>
+<meta name="description" content="O guia prático do Claude para corretores e supervisores de plano de saúde. 33 páginas, 42 pedidos prontos para copiar e um plano de 30 dias. Gratuito.">
+<meta property="og:title" content="IA para corretor: do básico ao avançado">
+<meta property="og:description" content="PDF gratuito com 33 páginas e 42 pedidos prontos para copiar.">
+<meta property="og:image" content="https://ia.faustinoni.com/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050505'/%3E%3Ctext x='7' y='23' font-family='Arial' font-weight='700' font-size='20' fill='%23fff'%3Ef%3C/text%3E%3Ccircle cx='22' cy='21' r='3' fill='%231abc9c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --fundo: #050505; --cartao: #0a0a0a; --borda: #242424; --txt: #fafafa; --apagado: #999; --verde: #1abc9c; --verde2: #159a80; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fundo); color: var(--txt); font-family: Inter, system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: var(--verde); }
+.fundo { position: fixed; inset: 0; z-index: -2; background: url(img/fundo.jpg) center 12% / cover no-repeat; opacity: .5; }
+.veu { position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5,5,5,.55) 0%, rgba(5,5,5,.86) 38%, #050505 78%); }
+.caixa { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+.marca { font-weight: 700; font-size: 20px; color: #fff; text-decoration: none; } .marca span { color: var(--verde); }
+.pilula { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); border-radius: 999px; padding: 6px 14px; font-size: 12.5px; font-weight: 500; color: #e6e6e6; }
+.pilula i { width: 7px; height: 7px; border-radius: 50%; background: var(--verde); }
+.heroi { display: grid; gap: 28px; padding: 18px 0 56px; }
+h1 { font-size: clamp(34px, 8.6vw, 60px); line-height: 1.03; letter-spacing: -.03em; font-weight: 800; margin: 16px 0 14px; }
+h1 span { color: var(--verde); }
+.sub { font-size: clamp(16px, 4.2vw, 19px); color: #c9c9c9; margin: 0 0 20px; max-width: 34em; }
+.numeros { display: flex; gap: 26px; flex-wrap: wrap; margin: 0 0 6px; }
+.numeros b { display: block; font-size: 26px; font-weight: 700; color: var(--verde); line-height: 1.1; }
+.numeros small { font-size: 12.5px; color: var(--apagado); }
+.cartao { background: rgba(10,10,10,.86); border: 1px solid var(--borda); border-radius: 16px; padding: 22px; backdrop-filter: blur(10px); }
+.cartao h2 { font-size: 20px; margin: 0 0 4px; letter-spacing: -.01em; }
+.cartao p.aux { font-size: 14px; color: var(--apagado); margin: 0 0 16px; }
+label { display: block; font-size: 13px; font-weight: 500; color: #d6d6d6; margin: 12px 0 6px; }
+input[type=text], input[type=email], input[type=tel] { width: 100%; background: #111; border: 1px solid #2c2c2c; border-radius: 12px; color: #fff; font: inherit; font-size: 16px; padding: 13px 14px; outline: none; transition: border-color .15s; }
+input:focus { border-color: var(--verde); }
+input.erro { border-color: #e5484d; }
+.aceite { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 4px; font-size: 13px; color: #c4c4c4; font-weight: 400; cursor: pointer; }
+.aceite input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--verde); flex: none; }
+.armadilha { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+button, a.botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: 0; border-radius: 12px; background: linear-gradient(135deg, #1abc9c, #148f78); color: #fff; font: inherit; font-weight: 600; font-size: 16px; padding: 15px 18px; margin-top: 16px; cursor: pointer; text-decoration: none; transition: filter .15s, transform .05s; }
+button:hover, a.botao:hover { filter: brightness(1.08); } button:active { transform: translateY(1px); }
+button[disabled] { opacity: .6; cursor: wait; }
+a.botao.linha { background: transparent; border: 1px solid var(--verde); color: var(--verde); }
+.aviso { font-size: 12px; color: #8a8a8a; margin: 12px 0 0; }
+.msg { display: none; font-size: 14px; color: #ff8589; margin: 12px 0 0; } .msg.ativa { display: block; }
+#pronto { display: none; text-align: center; }
+#pronto .ok { width: 54px; height: 54px; border-radius: 50%; background: rgba(26,188,156,.14); border: 1px solid var(--verde); color: var(--verde); display: inline-flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 10px; }
+section { padding: 44px 0; border-top: 1px solid #161616; }
+.rot { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--verde); margin: 0 0 8px; }
+h3 { font-size: clamp(24px, 6vw, 34px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 22px; }
+.niveis { display: grid; gap: 14px; }
+.nivel { background: rgba(255,255,255,.03); border: 1px solid var(--borda); border-radius: 14px; padding: 18px; }
+.nivel b { display: block; font-size: 17px; margin-bottom: 6px; } .nivel b span { color: var(--verde); }
+.nivel ul { margin: 0; padding-left: 18px; color: #c4c4c4; font-size: 14.5px; } .nivel li { margin: 3px 0; }
+.paginas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.paginas img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--borda); display: block; }
+.quem { display: grid; gap: 10px; color: #c9c9c9; font-size: 15.5px; max-width: 46em; }
+footer { padding: 26px 0 40px; border-top: 1px solid #161616; font-size: 12.5px; color: #7d7d7d; display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+footer a { color: #9c9c9c; }
+@media (min-width: 880px) {
+  .heroi { grid-template-columns: 1.15fr .85fr; align-items: start; gap: 48px; padding: 40px 0 80px; }
+  .cartao { padding: 28px; position: sticky; top: 24px; }
+  .niveis { grid-template-columns: repeat(3, 1fr); }
+  .paginas { grid-template-columns: repeat(4, 1fr); }
+  section { padding: 64px 0; }
+}
+</style>
+</head>
+<body>
+<div class="fundo"></div><div class="veu"></div>
+
+<div class="caixa">
+  <header>
+    <a class="marca" href="https://faustinoni.com">faustinoni<span>.</span></a>
+    <span class="pilula"><i></i>Treinamento gratuito</span>
+  </header>
+
+  <main class="heroi">
+    <div>
+      <span class="pilula">PDF · Edição de dezembro de 2026</span>
+      <h1>IA para corretor: <span>do básico ao avançado</span></h1>
+      <p class="sub">O guia prático do Claude para quem vende plano de saúde. Você aprende a pedir, coloca a IA na rotina e termina com um agente trabalhando por você.</p>
+      <div class="numeros">
+        <div><b>33</b><small>páginas diretas</small></div>
+        <div><b>42</b><small>pedidos prontos para copiar</small></div>
+        <div><b>30 dias</b><small>de plano, semana a semana</small></div>
+      </div>
+    </div>
+
+    <div class="cartao" id="receber">
+      <form id="form" novalidate>
+        <h2>Receba o PDF agora</h2>
+        <p class="aux">Preencha e o botão de download aparece na hora.</p>
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" maxlength="120" required>
+        <label for="email">Seu melhor e-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required>
+        <label for="whatsapp">WhatsApp com DDD</label>
+        <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="(21) 99999-9999" maxlength="16" required>
+        <div class="armadilha" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+        <label class="aceite"><input id="aceita" name="aceita" type="checkbox"><span>Quero receber novidades do Vinícius sobre IA para corretor por WhatsApp e e-mail. Posso sair quando quiser.</span></label>
+        <button type="submit" id="enviar">Quero o meu PDF →</button>
+        <p class="msg" id="msg" role="alert"></p>
+        <p class="aviso">Seus dados servem para entregar este material e não são vendidos nem repassados. <a href="privacidade.html">Privacidade</a>.</p>
+      </form>
+      <div id="pronto">
+        <div class="ok">✓</div>
+        <h2>Pronto, <span id="primeiro"></span>!</h2>
+        <p class="aux">Seu treinamento está liberado. O link vale por 24 horas.</p>
+        <a class="botao" id="baixar" href="#" download>Baixar o PDF ↓</a>
+        <a class="botao linha" href="https://www.instagram.com/viniciusfaustinoni/" target="_blank" rel="noopener">Seguir @viniciusfaustinoni</a>
+      </div>
+    </div>
+  </main>
+
+  <section>
+    <p class="rot">O que tem dentro</p>
+    <h3>Três níveis, na ordem certa</h3>
+    <div class="niveis">
+      <div class="nivel"><b><span>1.</span> Básico</b><ul><li>Instalar do jeito certo</li><li>Sua primeira tarefa de verdade</li><li>O pedido claro, em 4 partes</li><li>12 pedidos prontos para o dia a dia</li></ul></div>
+      <div class="nivel"><b><span>2.</span> Intermediário</b><ul><li>PDF, planilha e foto da tabela</li><li>Memória: ensine uma vez</li><li>Cotação e proposta no navegador</li><li>WhatsApp Web com o Claude do lado</li></ul></div>
+      <div class="nivel"><b><span>3.</span> Avançado</b><ul><li>Skills e tarefas agendadas</li><li>Agentes que trabalham sozinhos</li><li>Fazer o Claude assistir vídeo e ouvir áudio</li><li>Seu primeiro agente, passo a passo</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="rot">Por dentro</p>
+    <h3>Passo a passo curto e pedido pronto em cada página</h3>
+    <div class="paginas">
+      <img src="img/capa.jpg" alt="Capa do guia IA para corretor" loading="lazy" width="560" height="795">
+      <img src="img/pedidos.jpg" alt="Página com pedidos prontos para copiar" loading="lazy" width="560" height="795">
+      <img src="img/agente.jpg" alt="Página com o passo a passo do primeiro agente" loading="lazy" width="560" height="795">
+      <img src="img/plano.jpg" alt="Página com o plano de 30 dias" loading="lazy" width="560" height="795">
+    </div>
+  </section>
+
+  <section>
+    <p class="rot">Quem escreveu</p>
+    <h3>Vinícius Faustinoni</h3>
+    <div class="quem">
+      <p>Eu crio sistemas e automações para corretoras de plano de saúde e uso o Claude todos os dias. Este guia reúne o que eu ensino no Instagram, organizado do zero ao agente.</p>
+      <p>Tem uma parte só para supervisor, com pauta de reunião, treino da equipe e painel de propostas. E a regra que vale do começo ao fim: a IA faz, você confere.</p>
+    </div>
+    <a class="botao" href="#receber" style="max-width:320px">Quero o meu PDF →</a>
+  </section>
+
+  <footer>
+    <span>© 2026 Vinícius Faustinoni</span>
+    <span><a href="privacidade.html">Privacidade</a> · <a href="https://www.instagram.com/viniciusfaustinoni/" rel="noopener">Instagram</a> · <a href="https://faustinoni.com">faustinoni.com</a></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var API = "https://auzclsnrpoagytobepeb.supabase.co/functions/v1/isca-ia";
+  var f = document.getElementById("form"), msg = document.getElementById("msg"), bt = document.getElementById("enviar");
+  var zap = document.getElementById("whatsapp");
+  var origem = (new URLSearchParams(location.search).get("o") || "direto").slice(0, 40);
+
+  zap.addEventListener("input", function () {
+    var d = zap.value.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "").slice(0, 11), s = d;
+    if (d.length > 2) s = "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length > 6) s = "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4);
+    zap.value = s;
+  });
+
+  function erro(texto, campos) {
+    msg.textContent = texto; msg.classList.add("ativa");
+    ["nome", "email", "whatsapp"].forEach(function (c) { document.getElementById(c).classList.toggle("erro", !!campos && campos.indexOf(c) >= 0); });
+  }
+
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    msg.classList.remove("ativa");
+    var nome = f.nome.value.trim(), email = f.email.value.trim(), w = zap.value.replace(/\D/g, "");
+    var ruins = [];
+    if (nome.length < 2) ruins.push("nome");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) ruins.push("email");
+    if (w.length < 10 || w.length > 11) ruins.push("whatsapp");
+    if (ruins.length) return erro("Confira os campos em vermelho.", ruins);
+    erro("", []); msg.classList.remove("ativa");
+    bt.disabled = true; bt.textContent = "Liberando…";
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nome: nome, email: email, whatsapp: w, aceita_contato: f.aceita.checked, origem: origem, site: f.site.value }) })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (x) {
+        if (x.j && x.j.ok && x.j.url) {
+          document.getElementById("primeiro").textContent = nome.split(" ")[0];
+          document.getElementById("baixar").href = x.j.url;
+          f.style.display = "none"; document.getElementById("pronto").style.display = "block";
+          document.getElementById("receber").scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        if (x.s === 422) return erro("Confira os campos em vermelho.", (x.j && x.j.campos) || []);
+        if (x.s === 429) return erro("Muitas tentativas agora. Tente de novo em alguns minutos.");
+        erro("Não consegui liberar agora. Tente de novo em instantes.");
+      })
+      .catch(function () { erro("Sem conexão. Confira a internet e tente de novo."); })
+      .then(function () { bt.disabled = false; bt.textContent = "Quero o meu PDF →"; });
+  });
+})();
+</script>
+</body>
+</html>
